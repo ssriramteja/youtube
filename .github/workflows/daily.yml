@@ -1,0 +1,23 @@
+name: Daily AI videos
+on:
+  schedule: [{cron: "0 6 * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: python3 pipeline/enrich_feeds.py
+      - name: Commit data and publish site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/ai.json pipeline/channels.json
+          git diff --cached --quiet || git commit -m "Daily AI video update"
+          git push origin main
+          git subtree split --prefix=site -b gh-pages
+          git push -f origin gh-pages

@@ -41,7 +41,7 @@ function card(v,i){const c=document.createElement("div");c.className="c"+(i==sel
  const im=document.createElement("img");im.loading="lazy";im.alt="";im.src="https://i.ytimg.com/vi/"+encodeURIComponent(v.id)+"/hq2.jpg";
  const x=document.createElement("div");x.className="x";const t=document.createElement("div");t.className="t";t.textContent=v.title;
  const m=document.createElement("div");m.className="m";m.textContent=v.channel;
- const m2=document.createElement("div");m2.className="m";m2.textContent=`${fmtN(v.views)} views · ${fmtN(v.likes)} likes · ${fmtD(v.len)} · ${v.date||""}`;
+ const m2=document.createElement("div");m2.className="m";m2.textContent=`${fmtN(v.views)} views · ${fmtN(v.likes)} likes · ${v.len?fmtD(v.len)+" · ":""}${v.date||""}`;
  x.append(t,m,m2);c.append(im,x);return c}
 function render(full=true){if(full){view=filtered();sel=Math.max(0,Math.min(sel,view.length-1))}
  const g=$("#grid");g.replaceChildren(...view.slice(0,LIM).map(card));$("#empty").hidden=view.length>0}
